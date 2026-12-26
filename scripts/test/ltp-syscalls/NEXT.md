@@ -18,6 +18,8 @@
 
 因上述 7 项候选均受超出本 PR 范围的独立设施缺口阻塞（未修改上游、未放宽 wrapper 或超时），均保留在 `probe-cases.txt` 与 `minimum-passes.txt` 作为候选，不加入 `cases.txt`。原生回归 `test-suit/starryos/qemu/standard/system/fs/bugfix-inotify-add-watch` 的 12 项系统级场景（掩码与 `fd`/`path` 错误优先级、`IN_ONLYDIR`/`IN_DONT_FOLLOW`/`IN_MASK_CREATE`/`IN_MASK_ADD`/`IN_ONESHOT`/`IN_EXCL_UNLINK`、`MAY_READ` 权限校验、硬链接与 `dup` 最后关闭延迟退休、`rmdir` 清 `IN_ISDIR`、`rename` 与同名替换、单 fd `unlink` 事件顺序、短缓冲 `EINVAL` 与 `PROT_NONE` copy-fault `EFAULT`、无 `IN_DELETE_SELF` 仍发 `IN_IGNORED`）无正式 LTP 接管，全部保留；内部双索引一致性与父子写事件派发顺序由 `os/StarryOS/kernel/src/file/inotify.rs` 单元测试确定性覆盖。
 
+四架构本地验证（`efacf843d`，日志位于 `/tmp/starry-inotify-ltp-probes/final-<arch>-*.log`）全部通过：`bugfix-inotify-add-watch` 在 `x86_64`/`aarch64`/`riscv64`/`loongarch64` 均 1/1 `PASS`；正式 `qemu/system/ltp-syscalls` 分别为 `x86_64` 284/284、`aarch64` 281/281、`riscv64` 281/281、`loongarch64` 280/280 全部通过。
+
 ## TCP 半关闭与 IPv6 地址探针
 
 合入 `dev 33ab5505f7` 后，继续对照两个原生 socket 测试。原
