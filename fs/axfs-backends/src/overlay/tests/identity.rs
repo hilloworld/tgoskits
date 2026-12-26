@@ -656,7 +656,7 @@ fn overlay_copied_slot_rejection_drops_last_identity_outside_registry_lock() {
     // `identities.0`, `OverlayIdentity::drop` would re-enter `identities.0`
     // and self-deadlock deterministically.
     let overlay_fs = merged.entry().downcast::<OverlayDir>().unwrap().fs.clone();
-    let token_slot = Arc::new(ax_sync::Mutex::new(Some(token)));
+    let token_slot = Arc::new(ax_sync::Mutex::new_initialized(Some(token)));
     let token_for_hook = token_slot.clone();
     *overlay_fs.identity_rejected_drop_hook.lock() = Some(Box::new(move || {
         drop(token_for_hook.lock().take());

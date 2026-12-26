@@ -98,7 +98,7 @@ impl OverlayIdentity {
         Arc::new(Self {
             fs: Arc::downgrade(fs),
             inode: fs.allocate_inode(),
-            state: RawSpinLock::new(IdentityState {
+            state: RawSpinLock::new_initialized(IdentityState {
                 keys,
                 lower_aliases,
                 private_backing: None,

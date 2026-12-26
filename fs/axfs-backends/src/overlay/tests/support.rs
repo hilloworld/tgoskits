@@ -34,7 +34,7 @@ pub(super) struct RecordingObserver(RawSpinLock<Vec<(FilesystemId, InodeId)>>);
 
 impl RecordingObserver {
     pub(super) fn register(domain: &Arc<VfsDomain>) -> Arc<Self> {
-        let observer = Arc::new(Self(RawSpinLock::new(Vec::new())));
+        let observer = Arc::new(Self(RawSpinLock::new_initialized(Vec::new())));
         let weak: alloc::sync::Weak<dyn InodeLifecycleObserver> =
             Arc::downgrade(&observer) as alloc::sync::Weak<dyn InodeLifecycleObserver>;
         domain.register_inode_lifecycle_observer(weak);

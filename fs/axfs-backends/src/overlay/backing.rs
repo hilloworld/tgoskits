@@ -98,7 +98,7 @@ impl OverlayFile {
             Arc::new(Self {
                 fs: fs.clone(),
                 this,
-                binding: Mutex::new(binding),
+                binding: Mutex::new_initialized(binding),
                 owner,
             })
         };

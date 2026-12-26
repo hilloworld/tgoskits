@@ -637,9 +637,9 @@ impl DirEntry {
         Self(Arc::new_cyclic(|this| Inner {
             node: node(WeakDirEntry(this.clone())),
             slot_binding: reference.slot_binding(),
-            position: RawSpinLock::new(reference.position),
+            position: RawSpinLock::new_initialized(reference.position),
             name_use: RawSpinLock::default(),
-            user_data: RawSpinLock::new(TypeMap::default()),
+            user_data: RawSpinLock::new_initialized(TypeMap::default()),
         }))
     }
 
@@ -665,9 +665,9 @@ impl DirEntry {
                 node_fn(WeakDirEntry(this.clone())).with_entry(WeakDirEntry(this.clone())),
             )),
             slot_binding: reference.slot_binding(),
-            position: RawSpinLock::new(reference.position),
+            position: RawSpinLock::new_initialized(reference.position),
             name_use: RawSpinLock::default(),
-            user_data: RawSpinLock::new(TypeMap::default()),
+            user_data: RawSpinLock::new_initialized(TypeMap::default()),
         }))
     }
 

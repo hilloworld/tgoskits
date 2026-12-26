@@ -205,20 +205,20 @@ impl FatFilesystem {
                 let root_identity = Arc::new(FatIdentity {
                     fs: self_ref.clone(),
                     inode: root_inode,
-                    slot: RawSpinLock::new(None),
+                    slot: RawSpinLock::new_initialized(None),
                 });
                 Self {
                     id,
                     cache,
                     domain: domain.clone(),
-                    inner: Mutex::new(inner),
-                    identities: RawSpinLock::new(identities),
+                    inner: Mutex::new_initialized(inner),
+                    identities: RawSpinLock::new_initialized(identities),
                     root_identity,
-                    drained: TaskWaiters::new(),
+                    drained: TaskWaiters::new_initialized(),
                     disk_flusher,
                     self_ref: self_ref.clone(),
-                    mount_lease: Mutex::new(Weak::new()),
-                    root_dir: Mutex::new(None),
+                    mount_lease: Mutex::new_initialized(Weak::new()),
+                    root_dir: Mutex::new_initialized(None),
                     permissions,
                 }
             }))
@@ -252,7 +252,7 @@ impl FatFilesystem {
         let identity = Arc::new(FatIdentity {
             fs: self.self_ref.clone(),
             inode,
-            slot: RawSpinLock::new(Some((parent.clone(), String::from(name)))),
+            slot: RawSpinLock::new_initialized(Some((parent.clone(), String::from(name)))),
         });
         table.by_slot.insert(key, Arc::downgrade(&identity));
         identity

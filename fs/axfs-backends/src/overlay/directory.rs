@@ -68,7 +68,7 @@ impl OverlayDir {
                 DirNode::new(Arc::new(Self {
                     fs,
                     this,
-                    backing: Mutex::new(backing),
+                    backing: Mutex::new_initialized(backing),
                     owner,
                 }))
             },

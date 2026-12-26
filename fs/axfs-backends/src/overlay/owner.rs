@@ -174,7 +174,7 @@ impl InodeOwners {
             origin,
             origin_is_upper,
             registered,
-            state: Mutex::new(InodeState {
+            state: Mutex::new_initialized(InodeState {
                 upper: initial_upper,
             }),
         });
