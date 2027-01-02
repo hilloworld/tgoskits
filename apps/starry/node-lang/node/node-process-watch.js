@@ -20,10 +20,19 @@ const WORK = fs.mkdtempSync(path.join(os.tmpdir(), 'node-proc-watch-'));
 let passed = 0;
 let failed = 0;
 
+let cleanupAttempted = false;
+
 function cleanup() {
+  if (cleanupAttempted) return;
+  cleanupAttempted = true;
   try {
     fs.rmSync(WORK, { recursive: true, force: true });
-  } catch {}
+  } catch (err) {
+    failed++;
+    console.error(
+      `FAIL cleanup (${WORK}): ${err && err.stack ? err.stack : err}`
+    );
+  }
 }
 
 function withTimeout(label, ms, promise, onTimeout) {
@@ -735,7 +744,7 @@ async function main() {
 }
 
 main().catch((err) => {
-  cleanup();
   console.error(err);
+  cleanup();
   process.exit(1);
 });
